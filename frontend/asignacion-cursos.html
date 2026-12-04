@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asignación de cursos - GEDU</title>
+    <style>
+        :root {
+            --azul: #3157a6;
+            --azul-claro: #eef3fb;
+            --texto: #202a3a;
+            --borde: #ccd5e3;
+            --fondo: #f5f7fb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 32px 20px;
+            background: var(--fondo);
+            color: var(--texto);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        main {
+            width: min(1000px, 100%);
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            color: var(--azul);
+            font-size: 28px;
+        }
+
+        .descripcion {
+            margin: 0 0 24px;
+            color: #667085;
+        }
+
+        .panel {
+            margin-bottom: 24px;
+            border: 1px solid #e1e6ef;
+            border-radius: 12px;
+            padding: 24px;
+            background: #ffffff;
+            box-shadow: 0 8px 24px rgba(49, 87, 166, 0.08);
+        }
+
+        h2 {
+            margin: 0 0 20px;
+            font-size: 19px;
+        }
+
+        .campos {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        input,
+        select {
+            width: 100%;
+            height: 44px;
+            border: 1px solid var(--borde);
+            border-radius: 7px;
+            padding: 0 12px;
+            background: #ffffff;
+            color: var(--texto);
+            font: inherit;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--azul);
+            outline: 3px solid rgba(49, 87, 166, 0.12);
+        }
+
+        .acciones {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        button {
+            min-width: 140px;
+            height: 44px;
+            border: 0;
+            border-radius: 7px;
+            padding: 0 16px;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .limpiar {
+            border: 1px solid var(--borde);
+            background: #ffffff;
+            color: var(--texto);
+        }
+
+        .asignar {
+            background: var(--azul);
+            color: #ffffff;
+        }
+
+        .tabla-contenedor {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th,
+        td {
+            border-bottom: 1px solid #e8ecf2;
+            padding: 12px;
+            white-space: nowrap;
+        }
+
+        th {
+            background: var(--azul-claro);
+            color: var(--azul);
+            font-size: 14px;
+        }
+
+        .sin-asignaciones {
+            color: #667085;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+
+            .campos {
+                grid-template-columns: 1fr;
+            }
+
+            .acciones {
+                flex-direction: column-reverse;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Asignación de cursos</h1>
+        <p class="descripcion">Asigna un curso a un docente para el periodo académico correspondiente.</p>
+
+        <section class="panel" aria-labelledby="tituloFormulario">
+            <h2 id="tituloFormulario">Nueva asignación</h2>
+            <form id="formularioAsignacion">
+                <div class="campos">
+                    <div class="campo">
+                        <label for="curso">Curso</label>
+                        <select id="curso" name="curso" required>
+                            <option value="">Selecciona un curso</option>
+                            <option>Matemáticas</option>
+                            <option>Lengua Castellana</option>
+                            <option>Ciencias Naturales</option>
+                            <option>Ciencias Sociales</option>
+                            <option>Inglés</option>
+                            <option>Educación Física</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="grado">Grado</label>
+                        <select id="grado" name="grado" required>
+                            <option value="">Selecciona un grado</option>
+                            <option>Grado 1</option>
+                            <option>Grado 2</option>
+                            <option>Grado 3</option>
+                            <option>Grado 4</option>
+                            <option>Grado 5</option>
+                            <option>Grado 6</option>
+                            <option>Grado 7</option>
+                            <option>Grado 8</option>
+                            <option>Grado 9</option>
+                            <option>Grado 10</option>
+                            <option>Grado 11</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="docente">Docente</label>
+                        <input type="text" id="docente" name="docente" placeholder="Nombre del docente" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="periodo">Periodo académico</label>
+                        <input type="text" id="periodo" name="periodo" placeholder="Ej. 2026" required>
+                    </div>
+                </div>
+
+                <div class="acciones">
+                    <button type="reset" class="limpiar">Limpiar</button>
+                    <button type="submit" class="asignar">Asignar curso</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel" aria-labelledby="tituloListado">
+            <h2 id="tituloListado">Cursos asignados</h2>
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Curso</th>
+                            <th>Grado</th>
+                            <th>Docente</th>
+                            <th>Periodo</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaAsignaciones">
+                        <tr id="filaVacia">
+                            <td class="sin-asignaciones" colspan="4">Aún no hay cursos asignados.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const formulario = document.getElementById("formularioAsignacion");
+        const listaAsignaciones = document.getElementById("listaAsignaciones");
+
+        formulario.addEventListener("submit", function (evento) {
+            evento.preventDefault();
+
+            const datos = new FormData(formulario);
+            const filaVacia = document.getElementById("filaVacia");
+            if (filaVacia) {
+                filaVacia.remove();
+            }
+
+            const fila = document.createElement("tr");
+            ["curso", "grado", "docente", "periodo"].forEach(function (campo) {
+                const celda = document.createElement("td");
+                celda.textContent = datos.get(campo);
+                fila.appendChild(celda);
+            });
+            listaAsignaciones.appendChild(fila);
+            formulario.reset();
+        });
+    </script>
+</body>
+</html>
