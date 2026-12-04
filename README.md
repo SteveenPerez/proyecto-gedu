@@ -4,7 +4,7 @@ Plataforma web para la administración académica, gestión de usuarios, matríc
 
 ## Integrantes (Equipo 2)
 - **Steveen Pérez Polania** (Líder) — [@SteveenPerez](https://github.com/SteveenPerez)
-- **Integrante 2** — [@usuario-github-2](https://github.com/jefferson-bot)
+- **Jefferson Valderrama** — [jefferson-bot](https://github.com/jefferson-bot)
 - **Integrante 3** — [@usuario-github-3](https://github.com/tovarcorreamaicolstibeninem-dotcom)
 
 ## Tecnologías
