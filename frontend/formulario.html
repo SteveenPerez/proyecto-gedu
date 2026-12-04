@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - GEDU</title>
+    <style>
+        :root {
+            --azul: #3157a6;
+            --azul-claro: #eef3fb;
+            --texto: #202a3a;
+            --borde: #ccd5e3;
+            --fondo: #f5f7fb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background: var(--fondo);
+            color: var(--texto);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .registro {
+            width: min(760px, 100%);
+            background: #ffffff;
+            border: 1px solid #e1e6ef;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 10px 30px rgba(49, 87, 166, 0.10);
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            color: var(--azul);
+            font-size: 28px;
+        }
+
+        .descripcion {
+            margin: 0 0 24px;
+            color: #667085;
+        }
+
+        .tipo-registro {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .tipo-registro input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .tipo-registro label {
+            display: block;
+            padding: 12px;
+            border: 1px solid var(--borde);
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .tipo-registro input:checked + label {
+            border-color: var(--azul);
+            background: var(--azul-claro);
+            color: var(--azul);
+        }
+
+        .campos {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .campo.completo {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        input,
+        select {
+            width: 100%;
+            height: 44px;
+            border: 1px solid var(--borde);
+            border-radius: 7px;
+            padding: 0 12px;
+            background: #ffffff;
+            color: var(--texto);
+            font: inherit;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--azul);
+            outline: 3px solid rgba(49, 87, 166, 0.12);
+        }
+
+        .acciones {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        button {
+            min-width: 130px;
+            height: 44px;
+            border: 0;
+            border-radius: 7px;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .limpiar {
+            border: 1px solid var(--borde);
+            background: #ffffff;
+            color: var(--texto);
+        }
+
+        .registrar {
+            background: var(--azul);
+            color: #ffffff;
+        }
+
+        .mensaje {
+            display: none;
+            margin: 16px 0 0;
+            border-radius: 7px;
+            padding: 12px;
+            background: #eaf7ef;
+            color: #27733e;
+            text-align: center;
+        }
+
+        .mensaje.visible {
+            display: block;
+        }
+
+        [hidden] {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .registro {
+                padding: 20px;
+            }
+
+            .campos {
+                grid-template-columns: 1fr;
+            }
+
+            .campo.completo {
+                grid-column: auto;
+            }
+
+            .acciones {
+                flex-direction: column-reverse;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="registro">
+        <h1>Crear registro</h1>
+        <p class="descripcion">Completa los datos del estudiante o docente.</p>
+
+        <form id="formularioRegistro">
+            <div class="tipo-registro">
+                <div>
+                    <input type="radio" id="estudiante" name="tipo" value="Estudiante" checked>
+                    <label for="estudiante">Estudiante</label>
+                </div>
+                <div>
+                    <input type="radio" id="docente" name="tipo" value="Docente">
+                    <label for="docente">Docente</label>
+                </div>
+            </div>
+
+            <div class="campos">
+                <div class="campo">
+                    <label for="nombres">Nombres</label>
+                    <input type="text" id="nombres" name="nombres" required>
+                </div>
+
+                <div class="campo">
+                    <label for="apellidos">Apellidos</label>
+                    <input type="text" id="apellidos" name="apellidos" required>
+                </div>
+
+                <div class="campo">
+                    <label for="documento">Número de documento</label>
+                    <input type="text" id="documento" name="documento" required>
+                </div>
+
+                <div class="campo">
+                    <label for="correo">Correo electrónico</label>
+                    <input type="email" id="correo" name="correo" required>
+                </div>
+
+                <div class="campo" id="grupoCurso">
+                    <label for="curso">Curso</label>
+                    <select id="curso" name="curso">
+                        <option value="">Selecciona un curso</option>
+                        <option value="1">Grado 1</option>
+                        <option value="2">Grado 2</option>
+                        <option value="3">Grado 3</option>
+                        <option value="4">Grado 4</option>
+                        <option value="5">Grado 5</option>
+                        <option value="6">Grado 6</option>
+                        <option value="7">Grado 7</option>
+                        <option value="8">Grado 8</option>
+                        <option value="9">Grado 9</option>
+                        <option value="10">Grado 10</option>
+                        <option value="11">Grado 11</option>
+                    </select>
+                </div>
+
+                <div class="campo" id="grupoEspecialidad" hidden>
+                    <label for="especialidad">Especialidad</label>
+                    <input type="text" id="especialidad" name="especialidad">
+                </div>
+
+                <div class="campo">
+                    <label for="telefono">Teléfono</label>
+                    <input type="tel" id="telefono" name="telefono">
+                </div>
+
+                <div class="campo">
+                    <label for="fechaNacimiento">Fecha de nacimiento</label>
+                    <input type="date" id="fechaNacimiento" name="fechaNacimiento" required>
+                </div>
+            </div>
+
+            <div class="acciones">
+                <button type="reset" class="limpiar">Limpiar</button>
+                <button type="submit" class="registrar">Registrar</button>
+            </div>
+
+            <p class="mensaje" id="mensaje" role="status"></p>
+        </form>
+    </main>
+
+    <script>
+        const formulario = document.getElementById("formularioRegistro");
+        const opcionesTipo = document.querySelectorAll('input[name="tipo"]');
+        const grupoCurso = document.getElementById("grupoCurso");
+        const grupoEspecialidad = document.getElementById("grupoEspecialidad");
+        const curso = document.getElementById("curso");
+        const especialidad = document.getElementById("especialidad");
+        const mensaje = document.getElementById("mensaje");
+
+        function actualizarCampos() {
+            const esEstudiante = document.querySelector('input[name="tipo"]:checked').value === "Estudiante";
+
+            grupoCurso.hidden = !esEstudiante;
+            grupoEspecialidad.hidden = esEstudiante;
+            curso.required = esEstudiante;
+            especialidad.required = !esEstudiante;
+        }
+
+        opcionesTipo.forEach(function (opcion) {
+            opcion.addEventListener("change", actualizarCampos);
+        });
+
+        formulario.addEventListener("submit", function (evento) {
+            evento.preventDefault();
+            const tipo = document.querySelector('input[name="tipo"]:checked').value;
+            mensaje.textContent = tipo + " registrado correctamente.";
+            mensaje.classList.add("visible");
+        });
+
+        formulario.addEventListener("reset", function () {
+            mensaje.classList.remove("visible");
+            window.setTimeout(actualizarCampos, 0);
+        });
+
+        actualizarCampos();
+    </script>
+</body>
+</html>
