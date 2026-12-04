@@ -4,11 +4,11 @@ Plataforma web para la administración académica, gestión de usuarios, matríc
 
 ## Integrantes (Equipo 2)
 - **Steveen Pérez Polania** (Líder) — [@SteveenPerez](https://github.com/SteveenPerez)
-- **Integrante 2** — [@usuario-github-2](https://github.com/jefferson-bot)
-- **Integrante 3** — [@usuario-github-3](https://github.com/tovarcorreamaicolstibeninem-dotcom)
+- **Integrante 2** — [@Jeferson Valderrama](https://github.com/jefferson-bot)
+- **Integrante 3** — [@usuario-Maicol Tovar](https://github.com/tovarcorreamaicolstibeninem-dotcom)
 
 ## Tecnologías
-- **Frontend:** HTML5, CSS3, JavaScript
+- **Frontend:** HTML5, CSS3, JavaScript, php
 - **Backend:** PHP (POO / Arquitectura en 3 capas)
 - **Base de datos:** MySQL
 - **Control de versiones y CI:** Git, GitHub, GitHub Actions
